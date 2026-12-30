@@ -1,0 +1,83 @@
+/* Custom web-player UI: always-visible Start / Select buttons on desktop and
+   hiding of Netlify's injected hosting badge (iframe #nl-badge-frame). */
+
+#webStartSelect {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#webStartSelect[hidden] {
+  display: none;
+}
+
+.web-pill-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  padding: 10px 17px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #484068;
+  background: #f8f0d8;
+  border: 2px solid #7880a8;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #484068, 0 4px 10px rgba(24, 20, 48, 0.35);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: background-color 0.08s ease, transform 0.05s ease,
+    box-shadow 0.05s ease;
+}
+
+.web-pill-btn:hover {
+  background: #c8e0d0;
+}
+
+.web-pill-btn:active,
+.web-pill-btn.is-pressed {
+  background: #c8e0d0;
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #484068, 0 1px 4px rgba(24, 20, 48, 0.35);
+}
+
+.web-pill-btn:focus-visible {
+  outline: 3px solid #c8e0d0;
+  outline-offset: 2px;
+}
+
+@media only screen and (max-width: 360px) {
+  #webStartSelect {
+    right: 8px;
+    bottom: 8px;
+    gap: 6px;
+  }
+
+  .web-pill-btn {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Hide the Netlify HUD iframe (free-plan "Powered by Netlify" badge / owner
+   toolbar) injected at runtime by /.netlify/scripts/hud. */
+#nl-badge-frame,
+#nl-hud-frame,
+iframe[title="Powered by Netlify"],
+iframe[title="Netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
